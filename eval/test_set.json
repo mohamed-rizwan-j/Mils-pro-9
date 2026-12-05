@@ -1,0 +1,445 @@
+[
+  {
+    "id": "sql-01",
+    "part": "sql",
+    "question": "How many customers are there?",
+    "gold_sql": "SELECT COUNT(*) FROM customers",
+    "expected": 128
+  },
+  {
+    "id": "sql-02",
+    "part": "sql",
+    "question": "What is the total revenue for 2024?",
+    "gold_sql": "SELECT ROUND(SUM(total_amount), 2) FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01'",
+    "expected": 481250.75
+  },
+  {
+    "id": "sql-03",
+    "part": "sql",
+    "question": "Which country has the most orders?",
+    "gold_sql": "SELECT c.country FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id GROUP BY c.country ORDER BY COUNT(*) DESC, c.country LIMIT 1",
+    "expected": "Germany"
+  },
+  {
+    "id": "sql-04",
+    "part": "sql",
+    "question": "How many products are in the Kaveri Exports catalogue?",
+    "gold_sql": "SELECT COUNT(*) FROM products",
+    "expected": 36
+  },
+  {
+    "id": "sql-05",
+    "part": "sql",
+    "question": "How many orders are recorded in the sales database?",
+    "gold_sql": "SELECT COUNT(*) FROM orders",
+    "expected": 1762
+  },
+  {
+    "id": "sql-06",
+    "part": "sql",
+    "question": "How many customers are based in Germany?",
+    "gold_sql": "SELECT COUNT(*) FROM customers WHERE country = 'Germany'",
+    "expected": 26
+  },
+  {
+    "id": "sql-07",
+    "part": "sql",
+    "question": "What was Kaveri Exports? revenue from Germany in 2024?",
+    "gold_sql": "SELECT ROUND(SUM(o.total_amount), 2) FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.country = 'Germany' AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'",
+    "expected": 98028.42
+  },
+  {
+    "id": "sql-08",
+    "part": "sql",
+    "question": "Which product sold the most units in non-cancelled orders?",
+    "gold_sql": "SELECT p.product_name FROM order_items AS i JOIN products AS p ON p.product_id = i.product_id JOIN orders AS o ON o.order_id = i.order_id WHERE o.status <> 'cancelled' GROUP BY p.product_id, p.product_name ORDER BY SUM(i.quantity) DESC, p.product_name LIMIT 1",
+    "expected": "Cinnamon Sticks"
+  },
+  {
+    "id": "sql-09",
+    "part": "sql",
+    "question": "What was total revenue in January 2024?",
+    "gold_sql": "SELECT ROUND(SUM(total_amount), 2) FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2024-02-01'",
+    "expected": 35226.67
+  },
+  {
+    "id": "sql-10",
+    "part": "sql",
+    "question": "How many orders have been delivered?",
+    "gold_sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered'",
+    "expected": 1646
+  },
+  {
+    "id": "sql-11",
+    "part": "sql",
+    "question": "What is the average value of a non-cancelled order?",
+    "gold_sql": "SELECT ROUND(AVG(total_amount), 2) FROM orders WHERE status <> 'cancelled'",
+    "expected": 653.63
+  },
+  {
+    "id": "sql-12",
+    "part": "sql",
+    "question": "How many sales regions does Kaveri Exports have?",
+    "gold_sql": "SELECT COUNT(*) FROM regions",
+    "expected": 5
+  },
+  {
+    "id": "sql-13",
+    "part": "sql",
+    "question": "Which customer has the highest total value of non-cancelled orders?",
+    "gold_sql": "SELECT c.company_name FROM customers AS c JOIN orders AS o ON o.customer_id = c.customer_id WHERE o.status <> 'cancelled' GROUP BY c.customer_id, c.company_name ORDER BY SUM(o.total_amount) DESC, c.company_name LIMIT 1",
+    "expected": "Colombo Spice Gourmet (Pvt) Ltd"
+  },
+  {
+    "id": "sql-14",
+    "part": "sql",
+    "question": "How many order line items are recorded?",
+    "gold_sql": "SELECT COUNT(*) FROM order_items",
+    "expected": 4335
+  },
+  {
+    "id": "sql-15",
+    "part": "sql",
+    "question": "Which product category sold the most units in non-cancelled orders?",
+    "gold_sql": "SELECT p.category FROM products AS p JOIN order_items AS i ON i.product_id = p.product_id JOIN orders AS o ON o.order_id = i.order_id WHERE o.status <> 'cancelled' GROUP BY p.category ORDER BY SUM(i.quantity) DESC, p.category LIMIT 1",
+    "expected": "Spices"
+  },
+  {
+    "id": "rag-01",
+    "part": "rag",
+    "question": "What is the annual leave entitlement?",
+    "expected_numbers": [
+      20
+    ],
+    "expected_sources": [
+      "Leave_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-02",
+    "part": "rag",
+    "question": "How do I claim travel expenses?",
+    "expected_numbers": [
+      500,
+      10,
+      21
+    ],
+    "expected_sources": [
+      "Expenses_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-03",
+    "part": "rag",
+    "question": "What is the share price of Tesla today?",
+    "expected_numbers": [],
+    "expected_sources": [],
+    "should_refuse": true
+  },
+  {
+    "id": "rag-04",
+    "part": "rag",
+    "question": "How many paid sick leave days does an employee receive each calendar year?",
+    "expected_numbers": [
+      8
+    ],
+    "expected_sources": [
+      "Leave_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-05",
+    "part": "rag",
+    "question": "How many unused annual leave days may be carried forward?",
+    "expected_numbers": [
+      8
+    ],
+    "expected_sources": [
+      "Leave_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-06",
+    "part": "rag",
+    "question": "How long is maternity leave under the leave policy?",
+    "expected_numbers": [
+      26
+    ],
+    "expected_sources": [
+      "Leave_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-07",
+    "part": "rag",
+    "question": "How many working days of paternity leave are provided?",
+    "expected_numbers": [
+      5
+    ],
+    "expected_sources": [
+      "Leave_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-08",
+    "part": "rag",
+    "question": "How many days before departure should flights be booked through the travel desk?",
+    "expected_numbers": [
+      14
+    ],
+    "expected_sources": [
+      "Travel_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-09",
+    "part": "rag",
+    "question": "What is the daily per diem for international travel?",
+    "expected_numbers": [
+      60
+    ],
+    "expected_sources": [
+      "Travel_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-10",
+    "part": "rag",
+    "question": "What is the daily per diem for travel within India?",
+    "expected_numbers": [
+      2250
+    ],
+    "expected_sources": [
+      "Travel_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-11",
+    "part": "rag",
+    "question": "Within how many days must an employee submit an expense claim?",
+    "expected_numbers": [
+      21
+    ],
+    "expected_sources": [
+      "Expenses_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-12",
+    "part": "rag",
+    "question": "How many days do wholesale customers have to pay, and how often must employees change their passwords?",
+    "expected_numbers": [
+      45,
+      90
+    ],
+    "expected_sources": [
+      "Customer_Credit_Policy.pdf",
+      "IT_Security_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-13",
+    "part": "rag",
+    "question": "Within how many days may customers return damaged goods, and what is the maximum free sample quantity per product each year?",
+    "expected_numbers": [
+      14,
+      3
+    ],
+    "expected_sources": [
+      "Shipping_and_Returns.pdf",
+      "Quality_Standards.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-14",
+    "part": "rag",
+    "question": "How long is probation, and what notice period applies during probation?",
+    "expected_numbers": [
+      6,
+      15
+    ],
+    "expected_sources": [
+      "Onboarding_Guide.md",
+      "Exit_Policy.pdf"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "rag-15",
+    "part": "rag",
+    "question": "For an office-role employee, what is the weekly work-from-home limit, what customer or supplier gift value may an employee accept, and how soon are suppliers paid after quality inspection?",
+    "expected_numbers": [
+      3,
+      2000,
+      30
+    ],
+    "expected_sources": [
+      "Remote_Work_Policy.md",
+      "Code_of_Conduct.md",
+      "Supplier_FAQ.md"
+    ],
+    "should_refuse": false
+  },
+  {
+    "id": "agent-01",
+    "part": "agent",
+    "task": "Research vector databases and compare three approaches, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-02",
+    "part": "agent",
+    "task": "Research retrieval-augmented generation and explain how retrieval can improve factual grounding, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-03",
+    "part": "agent",
+    "task": "Research current major export markets for Indian spices and summarize the evidence, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-04",
+    "part": "agent",
+    "task": "Research EU requirements that are relevant to importing spices and cite authoritative sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-05",
+    "part": "agent",
+    "task": "Research recent trends in global tea consumption and identify business implications, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-06",
+    "part": "agent",
+    "task": "Research how generative AI is being used in international trade operations, citing examples and sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-07",
+    "part": "agent",
+    "task": "Research the differences between relational databases and vector databases for enterprise search, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-08",
+    "part": "agent",
+    "task": "Research practical methods for evaluating LLM answer quality and groundedness, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-09",
+    "part": "agent",
+    "task": "Research common AI risks for companies handling customer and pricing data and cite mitigation guidance.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-10",
+    "part": "agent",
+    "task": "Research how supply-chain traceability technologies support food exports, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-11",
+    "part": "agent",
+    "task": "Research recent advances in multilingual NLP relevant to Indian businesses, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-12",
+    "part": "agent",
+    "task": "Research the role of embeddings and reranking in semantic search, citing technical sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-13",
+    "part": "agent",
+    "task": "Research sustainable packaging practices for spice and tea exports and cite credible sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-14",
+    "part": "agent",
+    "task": "Research how businesses can measure return on investment from customer-service chatbots, citing evidence.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  },
+  {
+    "id": "agent-15",
+    "part": "agent",
+    "task": "Research the differences among public, private, and hybrid cloud deployment for AI workloads, citing sources.",
+    "required_tools": [
+      "serpapi_search",
+      "wikipedia"
+    ],
+    "min_sources": 2
+  }
+]

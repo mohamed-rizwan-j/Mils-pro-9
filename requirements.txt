@@ -1,0 +1,16 @@
+langchain>=0.3,<2
+langchain-core>=0.3,<2
+langchain-openai>=0.3,<2
+langchain-community>=0.3,<1
+SQLAlchemy>=2,<3
+faiss-cpu>=1.8
+sentence-transformers>=3
+chromadb>=0.5
+numpy>=1.26
+python-dotenv>=1
+langfuse>=4.18,<5
+google-search-results>=2
+wikipedia>=1.4
+pytest>=8
+fastapi>=0.115,<1
+mcp==1.28.1

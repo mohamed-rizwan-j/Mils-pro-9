@@ -1,0 +1,8 @@
+[
+  {"question": "How many orders were placed in 2024?",
+   "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2024-%'"},
+  {"question": "Which country has the highest number of customers?",
+   "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY customer_count DESC LIMIT 1"},
+  {"question": "____",
+   "sql": "____"}
+]
